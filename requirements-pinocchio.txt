@@ -1,0 +1,3 @@
+-r requirements.txt
+# PyPI distribution "pin" supplies the import "pinocchio".
+pin>=3,<4

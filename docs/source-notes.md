@@ -1,0 +1,17 @@
+# Source and validation notes
+
+## Assignment 01 — original coursework
+
+The four Python files from the original Robotics I archive are preserved byte-for-byte, with descriptive filenames. The original submission RAR contains the modeling, RRT and combined scripts and report; the separately supplied `Driving.py` is also retained because it is relevant to goal tracking. Seven figures were extracted from the student report. Labs, lecture examples, unrelated hardware files, personal student identifiers and original assignment/report documents are not republished.
+
+All four sources parsed successfully. A headless smoke run using Matplotlib's Agg backend completed for the differential-drive modeling script, go-to-goal script and standalone RRT. The RRT returned failure in that particular random trial (2,001 nodes); this is a valid outcome for the original randomized algorithm, not evidence that the goal is reliably reached. The combined experiment did not finish within the 12-second smoke-test budget. A full numerical or control-theoretic validation was not performed. The original RK4 attempt and path-following limitations remain documented in the assignment page.
+
+## Assignment 02 — reconstruction
+
+The newly supplied `hw2.zip` contained the April 22, 2024 Homework II handout, a course-provided `meshcat.ipynb` visualization template, `robot/franka.urdf`, and visual/collision meshes. The previously supplied archive also contained the student's Greek report. Neither archive contained the student's controller implementation. The report described forward simulation, independent manually tuned PID controllers, a Jacobian-based torque mapping and four endpoint-movement tests. It acknowledged limited accuracy and did not give numeric results.
+
+The new Python implementation is an AI-assisted reconstruction based on those sources. It fulfills the specified modeling, independent pose feedback, null-space task and four time-varying reference profiles in code, including a primary Pinocchio implementation. For a self-contained repository, an independently authored URDF generator reproduces the numeric dimensions, simplified mass/inertia parameters, frame offsets, fixed gripper and limits of the supplied model without copying the original XML or any third-party meshes. The original course notebook and handout are not redistributed. The original URDF can be used locally via `--urdf`. A seeded ten-state comparison of the generated model with the supplied original URDF in the NumPy backend agreed to numerical tolerance (1e-12 absolute) for kinematics, gravity and forward acceleration. This does not constitute a Pinocchio cross-check.
+
+Pinocchio was not installed in the preparation environment and the attempted package installation failed. The numerical results are newly executed simulations from the independent NumPy backend, not original coursework results or Pinocchio output. Seven deterministic unit tests passed; the eighth, comparing the two backends, was skipped. The four reference simulations completed at 1 ms (24,000 integration steps, 24,004 sampled states). All logged states and torques were finite and within the model's declared limits. CSV output is decimated to 100 Hz. The separate GitHub Actions Pinocchio job is supplied for further validation, not a claim that it has passed. No hardware experiment or collision validation has been performed.
+
+No blanket software license has been assigned. Confirm course publication permissions before making the repository public.
